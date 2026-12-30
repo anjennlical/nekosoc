@@ -1,116 +1,151 @@
-<div align="center">
-  <img src="frontend/public/favicon.svg" alt="Neko, a gatinha do NekoSOC" width="88">
-  <h1>NekoSOC</h1>
-  <p><strong>Caderno de investigação para analistas SOC L1 e estudantes</strong></p>
-  <p>
-    <img alt="Versão 0.5 MVP" src="https://img.shields.io/badge/v0.5-MVP-fccbe0?style=flat-square&amp;labelColor=6d1743">
-    <img alt="Uso local com SQLite" src="https://img.shields.io/badge/local-SQLite-eee6fd?style=flat-square&amp;labelColor=6d1743">
-    <img alt="Relatórios em português e inglês" src="https://img.shields.io/badge/relat%C3%B3rios-PT%20%2F%20EN-dcf3ea?style=flat-square&amp;labelColor=6d1743">
-  </p>
-  <p><a href="#abrir">Instalação</a> · <a href="#primeira-vez">Primeira investigação</a> · <a href="#seus-dados">Dados e backups</a></p>
-</div>
+![NekoSOC • Caderno de investigação para SOC L1, com a Neko de headset e escudo](.github/readme/capa.svg)
 
-O NekoSOC reúne o diário do turno, as evidências e o relatório de cada caso. Enquanto você investiga, pode voltar de uma conclusão ao registro que a sustenta e anotar o que ainda precisa conferir. Tudo fica no seu computador.
+<p align="center">
+  <a href="#instalar"><img src=".github/readme/instalar.svg" width="156" alt="Instalar"></a>
+  <a href="#caso-lab-8816"><img src=".github/readme/caso.svg" width="156" alt="Caso LAB-8816"></a>
+  <a href="#recursos"><img src=".github/readme/recursos.svg" width="156" alt="Recursos"></a>
+  <a href="#dados-locais"><img src=".github/readme/dados.svg" width="156" alt="Dados locais"></a>
+</p>
 
-### 🐾 Caso de demonstração · LAB-8816
+**O NekoSOC é um caderno local para analistas SOC L1 e estudantes.** Abra um turno, reúna os logs de um alerta e registre o que cada evidência permite concluir. Na hora de escrever o relatório, você pode voltar à fonte de cada trecho.
 
-> O firewall bloqueou uma conexão de `10.20.2.17` para `203.0.113.11` na porta `80`. Houve outras tentativas? Alguma passou?
+![Meu turno no tema Strawberry Milk, com o caso fictício LAB-8816 e o próximo passo da investigação](.github/readme/turno.png)
 
-Abra o caso **LAB-8816** para explorar essa pergunta com dados fictícios. Confira a ação registrada pelo firewall, procure o destino nas evidências e compare os horários na linha do tempo. No relatório, separe o que o log confirma do que ainda depende de outra consulta.
+<p align="center"><sub>🍓 Strawberry Milk　·　Meu turno　·　Dados de demonstração</sub></p>
 
-## Abrir
+## Instalar
 
-Instale [Python 3.11 ou superior](https://www.python.org/downloads/) e [Node.js 22 ou superior com npm](https://nodejs.org/). Baixe e extraia o ZIP do repositório ou clone o projeto. Na primeira execução, o iniciador usa a internet para instalar as dependências e compilar a interface.
+Você precisa de [Python 3.11 ou superior](https://www.python.org/downloads/) e [Node.js 22 ou superior com npm](https://nodejs.org/). Na primeira abertura, o NekoSOC usa a internet para instalar as dependências e compilar a interface.
 
-| Sistema | Como iniciar na pasta do projeto |
-| --- | --- |
-| Windows | Clique duas vezes em `start.bat` |
-| Linux e macOS | Execute `sh start.sh` |
-
-O navegador abre em <http://127.0.0.1:8471>. Mantenha o terminal aberto durante o uso. Para encerrar o servidor, pressione `Ctrl+C`.
+1. [Baixe o ZIP do NekoSOC](https://github.com/anjennlical/nekosoc/archive/refs/heads/main.zip) e extraia a pasta.
+2. No **Windows**, clique duas vezes em `start.bat`. No **Linux ou macOS**, abra o terminal na pasta e execute `sh start.sh`.
+3. Aguarde o navegador abrir em <http://127.0.0.1:8471>. Deixe o terminal aberto durante o turno. Para encerrar, pressione `Ctrl+C`.
 
 <details>
-<summary>Opções de inicialização</summary>
+<summary>⌨️ Prefiro clonar pelo terminal</summary>
 
-| Opção de `python start.py` | Efeito |
+```bash
+git clone https://github.com/anjennlical/nekosoc.git
+cd nekosoc
+```
+
+No Windows, execute `py -3 start.py`. No Linux e no macOS, use `python3 start.py`.
+
+| Opção | Efeito |
 | --- | --- |
-| `--data PASTA` | Guarda os dados em outra pasta (padrão: `data`) |
-| `--dev` | Recarga automática em <http://127.0.0.1:5174>. Exige Node.js 22 ou mais novo |
-| `--rebuild` | Recompila a interface. Exige Node.js |
-| `--port N`, `--no-browser` | Outra porta, sem abrir o navegador |
+| `--data PASTA` | Guarda os dados em outra pasta |
+| `--dev` | Abre a interface com recarga automática na porta 5174 |
+| `--rebuild` | Recompila a interface |
+| `--port 9000` | Inicia o servidor na porta 9000 |
+| `--no-browser` | Inicia sem abrir o navegador |
 
 </details>
 
-## Primeira vez
+> [!TIP]
+> **Primeiro turno?** Escolha **Primeira investigação** para praticar em sete etapas com a Neko. O caso de treino fica separado dos seus casos. Se preferir explorar, pule a introdução e use **Configurações → Aprendizado e ajuda** para retomar o tutorial, o tour de 11 paradas ou as dicas.
 
-A Neko pergunta como chamar você, como pretende usar o app e por onde quer começar. Dá para pular a
-qualquer momento, e quem fecha no meio continua da mesma tela.
+## Caso LAB-8816
 
-- **Primeira investigação:** tutorial de 7 etapas na interface de verdade, com um incidente inventado. O
-  caso de treino fica separado: não entra na lista, no turno nem nos backups de um caso ou turno.
-- **Tour:** 11 paradas pelas áreas do app. Setas avançam e voltam, `Esc` pausa.
-- **Dicas de mentoria:** aparecem uma vez cada, quando fazem sentido, e podem ser desligadas.
+**Uma mensagem de entrega, um clique e um bloqueio. Dá para encerrar o alerta?**
 
-Em **Configurações > Aprendizado e ajuda** você refaz tudo isso sem perder nenhuma investigação.
+Em **Meu turno**, clique em **Retomar caso** e abra **Linha do tempo**. O caso é fictício. Tente responder antes de abrir as anotações da Neko.
 
-## O que dá para fazer
+| Horário | Registro | Pergunta |
+| :--- | :--- | :--- |
+| `14:02:10` | Um e-mail pede a confirmação de dados de entrega. | Quem mais recebeu a mensagem? |
+| `14:07:31` | O firewall bloqueia uma conexão de `10.20.2.17` para `203.0.113.11` na porta 80. | Houve outra tentativa permitida? |
+| `14:07:40` | O laboratório gera o alerta. | O alerta representa uma nova conexão? |
 
-- **Turnos:** iniciar, pausar, encerrar, anotar atividades e deixar recado para o próximo. O diário
-  guarda todos e pesquisa por data, caso, categoria, indicador ou palavra.
-- **Evidence Inbox:** colar ou abrir logs, JSON, CSV, TSV, chave=valor, e-mails ou texto. Você confere
-  a prévia antes de registrar. O original fica inteiro e o que não foi reconhecido aparece à parte.
-- **Tabelas:** eventos de rede, e-mails, autenticação e threat intelligence, com filtro, ordenação,
-  edição, colunas próprias, duplicadas, ligação com evidências e CSV.
-- **Entidades e relações:** reconhecidas pelo formato, revisadas por você. Só a reputação que você
-  registra torna algo um indicador de ameaça.
-- **Linha do tempo:** separa o que foi observado do que você fez, mostra o horário original e converte
-  só quando o fuso é conhecido.
-- **Playbooks e motor:** três roteiros adaptativos, 21 modelos de SPL para copiar e sugestões com
-  regras, evidências e lacunas à vista. A decisão é sempre sua.
-- **Relatório:** modelos TryHackMe SOC Simulator (6 partes) e Professional SOC Report (13 seções), em
-  português e inglês. Cada trecho mostra de onde veio. Sua edição nunca é trocada sem você confirmar.
-- **Exportar:** Markdown, TXT, JSON, PDF, CSV das tabelas e uma cópia anonimizada.
-- **Backup:** de um caso, um turno ou tudo, com conferência antes de restaurar.
+<details>
+<summary>🐾 Abrir as anotações da Neko</summary>
 
-`Ctrl+K` pesquisa em tudo.
+O firewall confirma o bloqueio **daquela tentativa**. O alerta veio nove segundos depois. Sozinho, ele não comprova uma segunda conexão.
 
-## Seus dados
+No playbook, abra **Escopo**. Compare os dispositivos de origem e as ações registradas para o mesmo destino. Depois, confira se a janela da busca cobre o período investigado. Se faltar algum registro, deixe a pergunta em aberto no relatório.
 
-Ficam em `data/workspace.db` (SQLite). As cópias automáticas, feitas antes de migrar, restaurar ou
-atualizar o banco, ficam em `data/backups`.
+**Exemplo de anotação de turno**
 
-**Vindo de uma versão anterior.** Na primeira abertura, o app oferece baixar uma cópia dos casos deste
-navegador e convertê-los. Os casos da v0.1 entram por **Configurações > Seus dados**. Em nenhum caso o
-original é alterado.
+> Às 14h07, o firewall bloqueou uma tentativa de acesso a partir de `10.20.2.17`. A primeira busca encontrou um dispositivo. Falta verificar se houve conexões permitidas e se outros destinatários receberam a mensagem.
 
-**Dados reais.** O arquivo não é criptografado e qualquer pessoa com acesso à sua conta no computador
-pode lê-lo. O NekoSOC não é um sistema autorizado para dados corporativos: siga a política da sua
-organização e não guarde dados reais dela em um dispositivo pessoal sem autorização. A cópia
-anonimizada troca IPs internos, contas, dispositivos e domínios, mas não reconhece nomes de pessoas nem
-dados soltos no texto. Confira antes de compartilhar.
+</details>
 
-**Apagar.** Configurações tem **Apagar tudo**, com confirmação digitada. Não apaga o banco da v0.1 nem os
-backups que você baixou.
+![Linha do tempo no tema Midnight Strawberry, com os eventos do caso e o playbook aberto em Escopo](.github/readme/linha-do-tempo.png)
 
-O caso LAB-8816 é inventado e aparece marcado como **Demonstração**.
+<p align="center"><sub>🌙 Midnight Strawberry　·　Linha do tempo　·　Playbook guiado</sub></p>
 
-## Limites
+## Recursos
 
-- O app não consulta reputação nem o SIEM. Registra o que você informou e de onde veio.
-- Uma evidência errada leva a uma sugestão errada.
-- Datas ambíguas, como 03/04/2026, ficam para você revisar.
-- O texto que você escreve não é traduzido no relatório em inglês.
-- Uma pessoa por vez. Duas abas funcionam: em um conflito, as duas versões são mantidas.
-- Importação de até 2 milhões de caracteres e 5.000 linhas por vez.
+| No seu turno | O que você pode fazer |
+| :--- | :--- |
+| 📓 **Diário** | Iniciar, pausar e encerrar turnos. Pesquisar casos antigos e deixar um recado para quem continuar a investigação. |
+| 💌 **Evidence Inbox** | Colar logs, e-mails, JSON, CSV, TSV ou texto. Conferir a prévia e guardar o original junto dos dados reconhecidos. |
+| 🔎 **Evidências** | Filtrar tabelas, revisar entidades, registrar a fonte da reputação de um indicador e separar eventos observados de ações da análise. |
+| 🧭 **Playbooks** | Seguir três roteiros adaptativos, consultar 21 modelos de SPL e revisar as evidências por trás de cada sugestão. |
+| 📝 **Relatórios** | Escolher TryHackMe SOC Simulator, com 6 partes, ou Professional SOC Report, com 13 seções. Os modelos estão disponíveis em português e inglês. |
+| 📦 **Exportação** | Gerar Markdown, TXT, JSON ou PDF, exportar tabelas em CSV e preparar uma cópia anonimizada para revisão. |
 
-## Desenvolver
+**Atalho da Neko**　·　<kbd>Ctrl</kbd> + <kbd>K</kbd> abre a pesquisa global. No tour, use as setas para navegar e <kbd>Esc</kbd> para pausar.
 
-React e TypeScript na interface, FastAPI no servidor e SQLite para os dados locais.
+## Dados locais
 
+O NekoSOC salva o caderno em `data/workspace.db` (SQLite). Você pode fazer backup de um caso, de um turno ou do espaço inteiro e conferir o conteúdo antes de restaurar. As cópias automáticas ficam em `data/backups`.
+
+> [!IMPORTANT]
+> O banco local **não é criptografado**. Use dados fictícios ou autorizados e remova credenciais antes de importar. A anonimização substitui IPs internos, contas, dispositivos e domínios, mas pode deixar nomes e informações em texto livre. Revise a cópia antes de compartilhar.
+
+<details>
+<summary>Migração e exclusão de dados</summary>
+
+Na primeira abertura, o app oferece baixar uma cópia dos casos do navegador e convertê-los. Para casos da v0.1, use **Configurações → Seus dados**. A conversão preserva os originais.
+
+**Apagar tudo** exige confirmação digitada. O banco da v0.1 e os backups já baixados ficam preservados.
+
+</details>
+
+<details>
+<summary>Limites do MVP</summary>
+
+- As consultas ao SIEM e a verificação de reputação são feitas por você. O caderno registra os resultados e as fontes.
+- As sugestões dependem das evidências registradas. A decisão final é sua.
+- Datas ambíguas ficam para revisão. A linha do tempo só converte horários quando conhece o fuso.
+- O modelo em inglês preserva o idioma do texto que você escreveu.
+- O uso é individual. Em caso de conflito entre duas abas, o app mantém as duas versões.
+- Cada importação aceita até 2 milhões de caracteres e 5.000 linhas.
+
+</details>
+
+<details>
+<summary>Desenvolvimento e testes</summary>
+
+**Interface** · React, TypeScript e Vite　 **Servidor** · Python e FastAPI　 **Banco** · SQLite
+
+Depois da primeira inicialização, encerre o servidor e execute os comandos na raiz do projeto.
+
+```powershell
+# Windows
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
+cd backend
+..\.venv\Scripts\python.exe -m pytest
+cd ../frontend
+npm test
+npm run build
 ```
-python start.py --dev
-cd frontend && npm test && npm run build
-cd backend  && pip install -r requirements-dev.txt && python -m pytest
+
+```bash
+# Linux e macOS
+.venv/bin/python -m pip install -r backend/requirements-dev.txt
+cd backend
+../.venv/bin/python -m pytest
+cd ../frontend
+npm test
+npm run build
 ```
 
-`npm test` inclui o fluxo completo com o backend de verdade. Ele é pulado se não houver `.venv`.
+O Vitest usa o backend real no teste de integração. Sem o ambiente Python, essa etapa pode ser pulada. Para trabalhar com recarga automática, execute `python start.py --dev` na raiz.
+
+</details>
+
+![Fim do turno](.github/readme/rodape.svg)
+
+<p align="center"><strong>Antes de encerrar o turno, o que ainda falta confirmar?</strong><br><sub>Deixe uma nota para a próxima investigação. ♡</sub></p>
+<p align="center"><a href="#instalar">Instalar</a>　·　<a href="#caso-lab-8816">Rever o caso</a>　·　<a href="#recursos">Consultar recursos</a></p>
