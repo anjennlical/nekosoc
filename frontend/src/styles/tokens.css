@@ -1,0 +1,121 @@
+/* Tokens visuais. As cores que carregam texto cumprem 4.5:1; contornos de controle, 3:1.
+   A conferência é automática: src/styles/contrast.test.ts */
+
+:root {
+  --font-ui: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif;
+  --font-mono: 'M PLUS 1 Code', ui-monospace, Consolas, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+
+  --fast: 160ms;
+  --normal: 240ms;
+  --ease: cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+
+[data-theme='strawberry'] {
+  color-scheme: light;
+
+  --bg: #fff5f9;
+  --surface: #fffbfd;
+  --surface-2: #feedf4;
+  --surface-3: #fcdce9;
+  --sidebar: #ffeef5;
+  --code-bg: #fdf0f6;
+
+  --primary: #cf2f70;
+  --primary-hover: #b92561;
+  --on-primary: #ffffff;
+  --secondary: #f8bbd9;
+  --selected: #fccbe0;
+
+  --text: #591d3d;
+  --text-2: #86486a;
+  --link: #ad2057;
+  --border: #f0c6da;
+  --control: #c06f96;
+
+  --lavender: #b9a0ed;
+  --lavender-bg: #eee6fd;
+  --lavender-text: #5b3da3;
+  --rose-bg: #ffdbe5;
+  --rose-text: #a81c4c;
+  --success: #36876d;
+  --success-bg: #dcf3ea;
+  --success-text: #1f6650;
+  --warning-bg: #ffecd2;
+  --warning-text: #8a4a09;
+  --spark: #ef9a55;
+
+  --cloud: #fbd3e4;
+  --shadow: 0 6px 20px rgb(150 50 100 / 0.09);
+  --shadow-lg: 0 14px 40px rgb(120 40 80 / 0.18);
+
+  --neko-line: #6d1743;
+  --neko-fur: #fff3ee;
+  --neko-belly: #fffaf8;
+  --neko-patch: #ffb3cd;
+  --neko-blush: #ffb9cf;
+  --neko-headset: #f58cb6;
+  --neko-accent: #e0457f;
+  --neko-tongue: #ff8bab;
+  --neko-violet: #9a7fdc;
+}
+
+[data-theme='midnight'] {
+  color-scheme: dark;
+
+  --bg: #1d141b;
+  --surface: #271a24;
+  --surface-2: #32212d;
+  --surface-3: #432b3b;
+  --sidebar: #22171f;
+  --code-bg: #1a1218;
+
+  --primary: #f47fae;
+  --primary-hover: #ff9cc2;
+  --on-primary: #3a0c22;
+  --secondary: #6b3450;
+  --selected: #56294a;
+
+  --text: #fce7f0;
+  --text-2: #d3a9bf;
+  --link: #ff9cc2;
+  --border: #4d3142;
+  --control: #9c6783;
+
+  --lavender: #b9a0ed;
+  --lavender-bg: #3a2d55;
+  --lavender-text: #d9c9ff;
+  --rose-bg: #5a2238;
+  --rose-text: #ffb8cd;
+  --success: #4aa587;
+  --success-bg: #1f4539;
+  --success-text: #a5e5ce;
+  --warning-bg: #553611;
+  --warning-text: #ffd59c;
+  --spark: #f3ab6d;
+
+  --cloud: #3a2433;
+  --shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  --shadow-lg: 0 14px 40px rgb(0 0 0 / 0.5);
+
+  --neko-line: #4a0f2e;
+  --neko-fur: #ffe9ea;
+  --neko-belly: #fff5f4;
+  --neko-patch: #f79dbd;
+  --neko-blush: #ffa9c4;
+  --neko-headset: #f07ba9;
+  --neko-accent: #d93678;
+  --neko-tongue: #ff8bab;
+  --neko-violet: #a98be8;
+}

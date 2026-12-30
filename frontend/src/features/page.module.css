@@ -1,0 +1,39 @@
+/* Estrutura das telas de uma coluna. */
+.page {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 8px 28px 48px;
+}
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 84px;
+  margin-bottom: 20px;
+}
+.head p {
+  margin-top: 2px;
+  color: var(--text-2);
+}
+.neko {
+  height: 92px;
+  margin-right: 10px;
+}
+.headActions {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+@media (max-width: 640px) {
+  .page {
+    padding: 8px 14px 32px;
+  }
+  .neko {
+    display: none;
+  }
+  .head {
+    flex-wrap: wrap;
+    min-height: 0;
+  }
+}

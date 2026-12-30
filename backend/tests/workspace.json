@@ -1,0 +1,993 @@
+{
+ "version": 3,
+ "lastCaseId": "lab-8816",
+ "shifts": [
+  {
+   "id": "demo-shift",
+   "title": "Laboratório SOC Simulator",
+   "startedAt": "2026-12-29T12:00:00.000Z",
+   "endedAt": null,
+   "pauses": [],
+   "caseIds": [
+    "lab-8816"
+   ],
+   "notes": "",
+   "activities": [],
+   "handoff": "",
+   "closing": null,
+   "isDemo": true
+  }
+ ],
+ "cases": [
+  {
+   "id": "lab-8816",
+   "alertId": "LAB-8816",
+   "title": "Acesso a URL de phishing bloqueado",
+   "category": "URL maliciosa",
+   "severity": "high",
+   "status": "investigating",
+   "alertSource": "Firewall do laboratório",
+   "eventTime": "2026-12-28T14:07:31",
+   "detectedAt": "2026-12-28T14:07:40",
+   "window": {
+    "from": "2026-12-28T13:00:00",
+    "to": "2026-12-28T15:00:00"
+   },
+   "summary": "Um e-mail falso de entrega levou um dispositivo a tentar abrir uma URL maliciosa. O firewall bloqueou a conexão.",
+   "isDemo": true,
+   "mode": "guided",
+   "evidenceSeq": 4,
+   "evidence": [
+    {
+     "id": "demo-e1",
+     "caseId": "lab-8816",
+     "number": 1,
+     "kind": "evidence",
+     "title": "Conexão bloqueada pelo firewall",
+     "sourceType": "firewall",
+     "source": "Firewall do laboratório",
+     "verification": "verified",
+     "observedAt": "2026-12-28T14:07:31",
+     "body": {
+      "format": "network",
+      "records": [
+       {
+        "timestamp": "2026-12-28 14:07:31",
+        "sourceIp": "10.20.2.17",
+        "sourcePort": "51544",
+        "destinationIp": "203.0.113.11",
+        "destinationPort": "80",
+        "protocol": "TCP",
+        "url": "http://rastreio-entrega.example/confirmar?pedido=48213",
+        "action": "Blocked",
+        "datasource": "firewall"
+       }
+      ]
+     },
+     "observation": "O registro cita a mesma URL do e-mail.",
+     "createdAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+     "id": "demo-e2",
+     "caseId": "lab-8816",
+     "number": 2,
+     "kind": "evidence",
+     "title": "E-mail falso de entrega",
+     "sourceType": "email",
+     "source": "Caixa de entrada do laboratório",
+     "verification": "verified",
+     "observedAt": "2026-12-28T14:02:10",
+     "body": {
+      "format": "log",
+      "text": "From: \"Central de Entregas\" <avisos@rastreio-entrega.example>\nTo: analista.lab@empresa-lab.example\nDate: 2026-12-28 14:02:10\nSubject: Sua encomenda está retida: confirme o endereço em 24h\n\nNão conseguimos entregar seu pacote.\nConfirme seus dados para evitar a devolução:\nhttp://rastreio-entrega.example/confirmar?pedido=48213"
+     },
+     "observation": "Urgência artificial e pedido de dados pessoais.",
+     "createdAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+     "id": "demo-e3",
+     "caseId": "lab-8816",
+     "number": 3,
+     "kind": "hypothesis",
+     "title": "A pessoa clicou no link do e-mail",
+     "sourceType": "manual",
+     "source": "Comparação entre E-01 e E-02",
+     "verification": "unverified",
+     "observedAt": "2026-12-28T14:07:31",
+     "body": {
+      "format": "text",
+      "text": "Cinco minutos separam o recebimento e a tentativa de acesso, com a mesma URL. Falta confirmar com quem usa o dispositivo."
+     },
+     "observation": "",
+     "createdAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+     "id": "demo-e4",
+     "caseId": "lab-8816",
+     "number": 4,
+     "kind": "reported",
+     "title": "Reputação da URL",
+     "sourceType": "threat_intel",
+     "source": "Reputação demonstrativa",
+     "verification": "unverified",
+     "observedAt": "2026-12-28T14:20:00",
+     "body": {
+      "format": "text",
+      "text": "http://rastreio-entrega.example/confirmar?pedido=48213\nResultado informado: maliciosa"
+     },
+     "observation": "Dado fictício. Nenhuma consulta foi feita.",
+     "createdAt": "2026-12-29T12:00:00.000Z"
+    }
+   ],
+   "indicators": [
+    {
+     "id": "demo-i1",
+     "type": "url",
+     "value": "http://rastreio-entrega.example/confirmar?pedido=48213",
+     "reputation": "malicious",
+     "source": "Reputação demonstrativa",
+     "notes": "Presente no e-mail e no log do firewall.",
+     "createdAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+     "id": "demo-i2",
+     "type": "domain",
+     "value": "rastreio-entrega.example",
+     "reputation": "malicious",
+     "source": "Reputação demonstrativa",
+     "notes": "",
+     "createdAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+     "id": "demo-i3",
+     "type": "ip",
+     "value": "203.0.113.11",
+     "reputation": "suspicious",
+     "source": "Log do firewall",
+     "notes": "Destino da conexão, porta 80.",
+     "createdAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+     "id": "demo-i4",
+     "type": "ip",
+     "value": "10.20.2.17",
+     "reputation": "unknown",
+     "source": "",
+     "notes": "Dispositivo interno observado.",
+     "createdAt": "2026-12-29T12:00:00.000Z"
+    }
+   ],
+   "timeline": [
+    {
+     "id": "demo-t1",
+     "at": "2026-12-28T14:02:10",
+     "icon": "mail",
+     "title": "E-mail recebido",
+     "description": "Mensagem falsa de entrega com um link para confirmar dados.",
+     "tags": [
+      "E-mail",
+      "Phishing"
+     ],
+     "timezone": "",
+     "kind": "observed",
+     "source": "",
+     "evidenceIds": [
+      "demo-e2"
+     ],
+     "verification": "unverified"
+    },
+    {
+     "id": "demo-t2",
+     "at": "2026-12-28T14:07:31",
+     "icon": "shield",
+     "title": "Firewall bloqueou",
+     "description": "Conexão de 10.20.2.17 para 203.0.113.11, porta 80, bloqueada.",
+     "tags": [
+      "Firewall",
+      "Bloqueio"
+     ],
+     "timezone": "",
+     "kind": "observed",
+     "source": "",
+     "evidenceIds": [
+      "demo-e1"
+     ],
+     "verification": "unverified"
+    },
+    {
+     "id": "demo-t3",
+     "at": "2026-12-28T14:09:00",
+     "icon": "search",
+     "title": "Busca no SIEM",
+     "description": "Primeira busca pelo IP de destino. Um dispositivo observado até aqui.",
+     "tags": [
+      "SIEM",
+      "Escopo"
+     ],
+     "timezone": "",
+     "kind": "action",
+     "source": "",
+     "evidenceIds": [],
+     "verification": "unverified"
+    }
+   ],
+   "notes": {
+    "type": "doc",
+    "content": [
+     {
+      "type": "paragraph",
+      "content": [
+       {
+        "type": "text",
+        "text": "O bloqueio responde "
+       },
+       {
+        "type": "text",
+        "text": "se a conexão passou",
+        "marks": [
+         {
+          "type": "bold"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": ". Ainda falta entender por que ela foi tentada."
+       }
+      ]
+     },
+     {
+      "type": "bulletList",
+      "content": [
+       {
+        "type": "listItem",
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "Repetir a busca pelo domínio, não só pelo IP"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "listItem",
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "Ver quem mais recebeu o e-mail"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "run": {
+    "playbookId": "malicious-url-firewall",
+    "playbookVersion": "1.0.0",
+    "stage": "scope",
+    "questionId": "scope.hosts",
+    "answers": {
+     "triage.action": {
+      "value": "blocked",
+      "evidenceIds": [
+       "demo-e1"
+      ]
+     },
+     "triage.match": {
+      "value": "yes",
+      "evidenceIds": [
+       "demo-e1"
+      ]
+     },
+     "triage.summary": {
+      "value": "Às 14:07, o host 10.20.2.17 tentou abrir uma URL marcada como maliciosa e o firewall bloqueou."
+     },
+     "entities.source": {
+      "value": "10.20.2.17"
+     },
+     "entities.private": {
+      "value": "yes"
+     },
+     "entities.owner": {
+      "value": "yes"
+     },
+     "entities.destination": {
+      "value": "203.0.113.11"
+     },
+     "entities.port": {
+      "value": "80"
+     },
+     "indicators.url": {
+      "value": "http://rastreio-entrega.example/confirmar?pedido=48213"
+     },
+     "indicators.reputation": {
+      "value": "malicious",
+      "evidenceIds": [
+       "demo-e4"
+      ]
+     },
+     "correlation.origin": {
+      "value": "email",
+      "evidenceIds": [
+       "demo-e2"
+      ]
+     },
+     "correlation.sequence": {
+      "value": "O e-mail chegou às 14:02 e o bloqueio aconteceu às 14:07.",
+      "remark": "Conferir se os dois relógios usam o mesmo fuso."
+     }
+    },
+    "flags": {
+     "correlation": "review"
+    }
+   },
+   "queries": [],
+   "relations": [],
+   "quiz": {},
+   "history": [
+    {
+     "id": "demo-h1",
+     "key": "created",
+     "at": "2026-12-29T12:00:00.000Z",
+     "text": "Investigação de demonstração aberta"
+    }
+   ],
+   "report": {
+    "classification": "",
+    "escalation": "",
+    "language": "pt",
+    "profileId": "tryhackme",
+    "policyId": "lab",
+    "sections": {
+     "pt": {
+      "time": "",
+      "entities": "",
+      "classificationReason": "",
+      "escalationReason": "",
+      "remediation": "",
+      "attackIndicators": "",
+      "limitations": "",
+      "executiveSummary": "",
+      "alertDetails": "",
+      "scope": "",
+      "timeline": "",
+      "findings": "",
+      "impact": "",
+      "references": ""
+     },
+     "en": {
+      "time": "",
+      "entities": "",
+      "classificationReason": "",
+      "escalationReason": "",
+      "remediation": "",
+      "attackIndicators": "",
+      "limitations": "",
+      "executiveSummary": "",
+      "alertDetails": "",
+      "scope": "",
+      "timeline": "",
+      "findings": "",
+      "impact": "",
+      "references": ""
+     }
+    },
+    "generated": {
+     "pt": {},
+     "en": {}
+    },
+    "evidenceIds": [
+     "demo-e1",
+     "demo-e2"
+    ],
+    "finalizedAt": null,
+    "snapshot": null
+   },
+   "createdAt": "2026-12-29T12:00:00.000Z",
+   "updatedAt": "2026-12-29T12:00:00.000Z",
+   "closedAt": null,
+   "decisions": [],
+   "timezone": "-03:00",
+   "links": [],
+   "actions": [],
+   "entities": [
+    {
+     "type": "ip",
+     "original": "10.20.2.17",
+     "value": "10.20.2.17",
+     "context": "IPv4 privado",
+     "appearances": [
+      {
+       "evidenceId": "demo-e1",
+       "field": "IP de origem",
+       "original": "10.20.2.17"
+      }
+     ],
+     "id": "demo-n1",
+     "status": "accepted",
+     "verification": "unverified",
+     "notes": ""
+    },
+    {
+     "type": "port",
+     "original": "51544",
+     "value": "TCP/51544",
+     "context": "Porta TCP",
+     "appearances": [
+      {
+       "evidenceId": "demo-e1",
+       "field": "Porta de origem",
+       "original": "51544"
+      }
+     ],
+     "id": "demo-n2",
+     "status": "suggested",
+     "verification": "unverified",
+     "notes": ""
+    },
+    {
+     "type": "ip",
+     "original": "203.0.113.11",
+     "value": "203.0.113.11",
+     "context": "IPv4 reservado para documentação",
+     "appearances": [
+      {
+       "evidenceId": "demo-e1",
+       "field": "IP de destino",
+       "original": "203.0.113.11"
+      }
+     ],
+     "id": "demo-n3",
+     "status": "suggested",
+     "verification": "unverified",
+     "notes": ""
+    },
+    {
+     "type": "port",
+     "original": "80",
+     "value": "TCP/80",
+     "context": "Porta TCP",
+     "appearances": [
+      {
+       "evidenceId": "demo-e1",
+       "field": "Porta de destino",
+       "original": "80"
+      }
+     ],
+     "id": "demo-n4",
+     "status": "suggested",
+     "verification": "unverified",
+     "notes": ""
+    },
+    {
+     "type": "url",
+     "original": "http://rastreio-entrega.example/confirmar?pedido=48213",
+     "value": "http://rastreio-entrega.example/confirmar?pedido=48213",
+     "context": "URL sem criptografia",
+     "appearances": [
+      {
+       "evidenceId": "demo-e1",
+       "field": "URL",
+       "original": "http://rastreio-entrega.example/confirmar?pedido=48213"
+      },
+      {
+       "evidenceId": "demo-e2",
+       "field": "Texto do registro",
+       "original": "http://rastreio-entrega.example/confirmar?pedido=48213"
+      },
+      {
+       "evidenceId": "demo-e4",
+       "field": "Texto do registro",
+       "original": "http://rastreio-entrega.example/confirmar?pedido=48213"
+      }
+     ],
+     "id": "demo-n5",
+     "status": "suggested",
+     "verification": "unverified",
+     "notes": ""
+    },
+    {
+     "type": "domain",
+     "original": "http://rastreio-entrega.example/confirmar?pedido=48213",
+     "value": "rastreio-entrega.example",
+     "context": "Domínio",
+     "appearances": [
+      {
+       "evidenceId": "demo-e1",
+       "field": "URL",
+       "original": "http://rastreio-entrega.example/confirmar?pedido=48213"
+      },
+      {
+       "evidenceId": "demo-e2",
+       "field": "E-mail",
+       "original": "avisos@rastreio-entrega.example"
+      },
+      {
+       "evidenceId": "demo-e4",
+       "field": "URL",
+       "original": "http://rastreio-entrega.example/confirmar?pedido=48213"
+      }
+     ],
+     "id": "demo-n6",
+     "status": "suggested",
+     "verification": "unverified",
+     "notes": ""
+    },
+    {
+     "type": "email",
+     "original": "avisos@rastreio-entrega.example",
+     "value": "avisos@rastreio-entrega.example",
+     "context": "Endereço de e-mail",
+     "appearances": [
+      {
+       "evidenceId": "demo-e2",
+       "field": "Remetente",
+       "original": "avisos@rastreio-entrega.example"
+      }
+     ],
+     "id": "demo-n7",
+     "status": "suggested",
+     "verification": "unverified",
+     "notes": ""
+    },
+    {
+     "type": "email",
+     "original": "analista.lab@empresa-lab.example",
+     "value": "analista.lab@empresa-lab.example",
+     "context": "Endereço de e-mail",
+     "appearances": [
+      {
+       "evidenceId": "demo-e2",
+       "field": "Destinatário",
+       "original": "analista.lab@empresa-lab.example"
+      }
+     ],
+     "id": "demo-n8",
+     "status": "accepted",
+     "verification": "unverified",
+     "notes": ""
+    },
+    {
+     "type": "domain",
+     "original": "analista.lab@empresa-lab.example",
+     "value": "empresa-lab.example",
+     "context": "Domínio",
+     "appearances": [
+      {
+       "evidenceId": "demo-e2",
+       "field": "E-mail",
+       "original": "analista.lab@empresa-lab.example"
+      }
+     ],
+     "id": "demo-n9",
+     "status": "suggested",
+     "verification": "unverified",
+     "notes": ""
+    }
+   ]
+  }
+ ],
+ "notebook": [
+  {
+   "id": "demo-n1",
+   "favorite": true,
+   "caseId": "lab-8816",
+   "isDemo": true,
+   "createdAt": "2026-12-29T12:00:00.000Z",
+   "updatedAt": "2026-12-29T12:00:00.000Z",
+   "title": "Buscar um destino no Splunk",
+   "category": "Splunk",
+   "tags": [
+    "spl",
+    "escopo"
+   ],
+   "body": {
+    "type": "doc",
+    "content": [
+     {
+      "type": "paragraph",
+      "content": [
+       {
+        "type": "text",
+        "text": "Para medir o escopo, comece pelo destino e veja quais origens aparecem:"
+       }
+      ]
+     },
+     {
+      "type": "codeBlock",
+      "content": [
+       {
+        "type": "text",
+        "text": "DestinationIP=\"203.0.113.11\" | stats count by SourceIP, Action"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "content": [
+       {
+        "type": "text",
+        "text": "Se o domínio tiver mais de um IP, repita a busca pela URL."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "demo-n2",
+   "favorite": false,
+   "caseId": null,
+   "isDemo": true,
+   "createdAt": "2026-12-28T10:00:00.000Z",
+   "updatedAt": "2026-12-28T10:00:00.000Z",
+   "title": "Portas que aparecem toda hora",
+   "category": "Redes",
+   "tags": [
+    "portas",
+    "tcp"
+   ],
+   "body": {
+    "type": "doc",
+    "content": [
+     {
+      "type": "table",
+      "content": [
+       {
+        "type": "tableRow",
+        "content": [
+         {
+          "type": "tableHeader",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "Porta"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "tableHeader",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "Protocolo"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "tableHeader",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "Uso comum"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "tableRow",
+        "content": [
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "22"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "TCP"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "SSH"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "tableRow",
+        "content": [
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "53"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "UDP e TCP"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "DNS"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "tableRow",
+        "content": [
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "80"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "TCP"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "HTTP, sem criptografia"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "tableRow",
+        "content": [
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "443"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "TCP"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "tableCell",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "HTTPS"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "content": [
+       {
+        "type": "text",
+        "text": "A porta sugere o serviço, mas não prova qual protocolo passou por ela."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "demo-n3",
+   "favorite": false,
+   "caseId": null,
+   "isDemo": true,
+   "createdAt": "2026-12-27T10:00:00.000Z",
+   "updatedAt": "2026-12-27T10:00:00.000Z",
+   "title": "Onde cada alerta mora no modelo OSI",
+   "category": "Modelo OSI",
+   "tags": [
+    "osi"
+   ],
+   "body": {
+    "type": "doc",
+    "content": [
+     {
+      "type": "bulletList",
+      "content": [
+       {
+        "type": "listItem",
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "Camada 3, rede: endereços IP"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "listItem",
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "Camada 4, transporte: portas, TCP e UDP"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "listItem",
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "Camada 7, aplicação: URL, DNS, e-mail"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "content": [
+       {
+        "type": "text",
+        "text": "Um firewall que bloqueia por URL enxerga até a camada 7."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fieldMapping": {
+  "time": "_time",
+  "sourceIp": "SourceIP",
+  "sourcePort": "SourcePort",
+  "destinationIp": "DestinationIP",
+  "destinationPort": "DestinationPort",
+  "protocol": "Protocol",
+  "url": "URL",
+  "action": "Action",
+  "datasource": "datasource",
+  "sender": "sender",
+  "recipient": "recipient",
+  "subject": "subject",
+  "attachment": "attachment",
+  "user": "user",
+  "host": "host",
+  "service": "service",
+  "eventId": "EventID",
+  "hash": "hash"
+ },
+ "learning": {},
+ "profiles": [],
+ "defaultProfileId": "tryhackme"
+}

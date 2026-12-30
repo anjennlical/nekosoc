@@ -1,0 +1,27 @@
+.help {
+  display: grid;
+}
+.usage {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 4px 0 16px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 13px 0;
+  border-top: 1px solid var(--border);
+}
+.row p {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+.row > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -1,0 +1,109 @@
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+}
+/* O escuro é a sombra do próprio recorte, então ele acompanha o movimento. */
+.spot {
+  position: absolute;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 3px var(--primary),
+    0 0 0 9px rgb(240 120 175 / 0.35),
+    0 0 0 200vmax rgb(62 14 40 / 0.46);
+}
+.spot[data-on='false'] {
+  box-shadow: 0 0 0 200vmax rgb(62 14 40 / 0.46);
+}
+:global([data-theme='midnight']) .spot {
+  box-shadow:
+    0 0 0 3px var(--primary),
+    0 0 0 9px rgb(240 120 175 / 0.25),
+    0 0 0 200vmax rgb(8 3 7 / 0.66);
+}
+.balloon {
+  position: absolute;
+  width: min(384px, calc(100vw - 24px));
+  padding: 16px 16px 12px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.arrow {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px;
+  border-radius: 5px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.balloon[data-side='below'] .arrow {
+  top: 2px;
+}
+.balloon[data-side='above'] .arrow {
+  bottom: 2px;
+}
+.balloon[data-side='right'] .arrow {
+  left: 2px;
+}
+.balloon[data-side='left'] .arrow {
+  right: 2px;
+}
+.close {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 8px;
+}
+.content {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 14px;
+  min-height: 92px;
+  padding-right: 24px;
+}
+.content[data-plain='true'] {
+  grid-template-columns: 1fr;
+}
+.neko {
+  width: 92px;
+}
+.content h2 {
+  margin-bottom: 2px;
+}
+.content p {
+  color: var(--text-2);
+}
+.balloon footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+.count {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: var(--text-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.bar {
+  display: flex;
+  gap: 3px;
+}
+.bar i {
+  width: 9px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--border);
+  transition: background var(--normal);
+}
+.bar i[data-on='true'] {
+  background: var(--primary);
+}

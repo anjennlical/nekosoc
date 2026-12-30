@@ -1,0 +1,317 @@
+.panel {
+  position: sticky;
+  top: 0;
+  width: 336px;
+  flex: none;
+  height: calc(100dvh - 56px);
+  padding: 0 20px 18px 4px;
+  overflow-y: auto;
+}
+.perch {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 96px;
+  margin-bottom: -9px;
+  pointer-events: none;
+}
+.perch:not(:has(.neko)) {
+  height: 12px;
+  margin: 0;
+}
+.neko {
+  position: relative;
+  z-index: 1;
+  height: 92px;
+}
+.sparkles {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+}
+.hearts {
+  position: absolute;
+  right: 30px;
+  bottom: 34px;
+}
+.perch:not(:has(.neko)) :is(.sparkles, .hearts) {
+  display: none;
+}
+.sheet {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 10px 0 18px;
+}
+.panelHead p {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+.progress {
+  display: grid;
+  gap: 5px;
+  padding: 10px 18px 12px;
+  color: var(--text-2);
+  font-size: var(--text-xs);
+}
+
+.stages {
+  padding: 0 8px;
+}
+.stage {
+  border-radius: var(--radius-md);
+  transition: background var(--normal);
+}
+.stage + .stage {
+  border-top: 1px solid var(--border);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.stage[data-current='true'] {
+  border-radius: var(--radius-md);
+  border-color: transparent;
+  background: var(--selected);
+}
+.stage[data-current='true'] + .stage {
+  border-color: transparent;
+}
+.stageHead {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  text-align: left;
+  transition: background var(--fast);
+}
+.stageHead:hover {
+  background: var(--surface-2);
+}
+.stage[data-current='true'] .stageHead:hover {
+  background: none;
+}
+.stageHead > :last-child:not(.stageText) {
+  margin-left: auto;
+}
+.stageIcon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-2);
+}
+.stage[data-current='true'] .stageIcon {
+  color: var(--text);
+}
+.stageText {
+  min-width: 0;
+  line-height: 1.35;
+}
+.stageText > span:not(:global(.sr-only)) {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--text-xs);
+}
+.stage[data-current='true'] .stageText > span {
+  color: var(--text);
+}
+.stage[data-status='insufficient'] .stageText > span,
+.stage[data-status='review'] .stageText > span {
+  font-weight: 700;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  border: 2px solid var(--control);
+  border-radius: 7px;
+  background: var(--surface);
+}
+.mark span {
+  display: grid;
+}
+.mark[data-status='done'] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.mark[data-status='insufficient'] {
+  border-color: var(--warning-text);
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+.mark[data-status='partial'] {
+  border-color: var(--primary);
+  color: var(--link);
+}
+.mark[data-status='review'] {
+  border-color: var(--lavender-text);
+  background: var(--lavender-bg);
+  color: var(--lavender-text);
+}
+.stageBody {
+  padding: 0 10px 10px 44px;
+}
+.stageBody li button {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  width: 100%;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  text-align: left;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+.stageBody li button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stageBody i {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border: 2px solid var(--control);
+  border-radius: 50%;
+}
+.stageBody i[data-state='answered'] {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.stageBody i[data-state='insufficient'] {
+  border-color: var(--warning-text);
+  background: var(--warning-bg);
+}
+.cta {
+  position: sticky;
+  bottom: -18px;
+  padding: 10px 14px 14px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--surface);
+}
+.cta button {
+  width: 100%;
+  min-height: 42px;
+}
+.cta button svg:first-child {
+  width: 13px;
+  height: 13px;
+}
+.quickAdd {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+.quickAdd button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: none;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  transition:
+    background var(--fast),
+    transform var(--fast);
+}
+.quickAdd button:hover {
+  background: var(--surface-2);
+}
+.quickAdd button:active {
+  transform: scale(0.97);
+}
+.quickAdd svg {
+  width: 16px;
+  color: var(--link);
+}
+.freeTitle {
+  padding: 2px 18px 6px;
+}
+.sheet > .stages:last-child {
+  padding-bottom: 8px;
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 58px;
+  flex: none;
+  height: calc(100dvh - 56px);
+  padding: 16px 0;
+  border-left: 1px solid var(--border);
+  color: var(--text-2);
+}
+.rail ol {
+  display: grid;
+  gap: 7px;
+}
+.rail li {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--control);
+  border-radius: 4px;
+}
+.rail li[data-status='done'] {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.rail li[data-status='partial'] {
+  border-color: var(--primary);
+}
+.rail li[data-status='review'] {
+  border-color: var(--lavender-text);
+  background: var(--lavender-bg);
+}
+.rail li[data-status='insufficient'] {
+  border-color: var(--warning-text);
+  background: var(--warning-bg);
+}
+.rail li[data-current='true'] {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1120px) {
+  .panel {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 0 24px 24px;
+  }
+  .rail {
+    position: static;
+    flex-direction: row;
+    width: 100%;
+    height: auto;
+    padding: 10px 24px;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+  .rail ol {
+    grid-auto-flow: column;
+  }
+}
+@media (min-width: 1680px) {
+  .panel {
+    width: 400px;
+  }
+}

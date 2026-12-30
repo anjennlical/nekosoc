@@ -1,0 +1,302 @@
+.shell {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  z-index: 99;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.skip:focus {
+  left: 10px;
+  top: 10px;
+}
+
+/* --- Sidebar -------------------------------------------------------------------------- */
+.sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 224px;
+  flex: none;
+  padding: 14px 12px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  overflow: hidden auto;
+  transition: width var(--normal) var(--ease);
+}
+.brand {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-bottom: 18px;
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  text-decoration: none;
+}
+.brandNeko {
+  width: 122px;
+}
+.brandSparkles {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 38px;
+}
+.wordmark {
+  margin-top: 2px;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.wordmark b {
+  color: var(--primary);
+}
+.tagline {
+  color: var(--text-2);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+.sidebar nav {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 3px;
+}
+.sidebar nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--fast);
+}
+.sidebar nav a:hover {
+  background: var(--surface-2);
+}
+.sidebar nav a[data-active='true'] {
+  font-weight: 800;
+}
+.sidebar nav svg {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+.sidebar nav a[data-active='true'] svg {
+  color: var(--link);
+}
+.sidebar nav span {
+  position: relative;
+}
+.navThumb {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background: var(--selected);
+}
+.clouds {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+.sidebarClouds {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 110px;
+}
+.collapse {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+}
+.sidebar[data-collapsed='true'] {
+  width: 70px;
+}
+.sidebar[data-collapsed='true'] :is(.wordmark, .tagline, .brandSparkles, .sidebarClouds, nav span) {
+  display: none;
+}
+.sidebar[data-collapsed='true'] .brandNeko {
+  width: 48px;
+}
+.sidebar[data-collapsed='true'] .brand {
+  padding: 0;
+}
+.sidebar[data-collapsed='true'] nav a {
+  justify-content: center;
+  padding: 0;
+}
+.sidebar[data-collapsed='true'] .collapse {
+  align-self: center;
+}
+
+/* --- Barra superior ------------------------------------------------------------------- */
+.column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 56px;
+  padding: 8px 24px;
+}
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.quick {
+  position: relative;
+  width: min(340px, 40vw);
+}
+.quick > svg {
+  position: absolute;
+  left: 13px;
+  top: 11px;
+  width: 17px;
+  height: 17px;
+  color: var(--text-2);
+}
+.quick input {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 66px 0 38px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.quick input:hover {
+  border-color: var(--control);
+}
+.quick input::placeholder {
+  color: var(--text-2);
+}
+.quick kbd {
+  position: absolute;
+  right: 10px;
+  top: 9px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font: 500 0.75rem/1.6 var(--font-mono);
+}
+.quickResults {
+  left: 0;
+  right: auto;
+  width: 420px;
+  max-width: 86vw;
+}
+.quickResults li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.quickResults li[aria-selected='true'] {
+  background: var(--surface-2);
+}
+.quickResults li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quickResults small {
+  display: block;
+  color: var(--text-2);
+}
+.quickResults p {
+  padding: 8px 10px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  outline: none;
+}
+.page {
+  min-height: 100%;
+}
+.skeleton {
+  display: grid;
+  gap: 16px;
+  max-width: 860px;
+  padding: 24px 28px;
+}
+
+@media (max-width: 820px) {
+  .shell {
+    flex-direction: column-reverse;
+  }
+  .column {
+    min-height: 0;
+  }
+  .sidebar,
+  .sidebar[data-collapsed='true'] {
+    width: 100%;
+    padding: 4px;
+    border: 0;
+    border-top: 1px solid var(--border);
+    overflow: visible;
+  }
+  .brand,
+  .collapse,
+  .sidebarClouds {
+    display: none;
+  }
+  .sidebar nav {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .sidebar nav a {
+    justify-content: center;
+    padding: 0;
+    min-height: 46px;
+  }
+  .sidebar nav span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+  }
+  .topbar {
+    padding: 8px 14px;
+    gap: 8px;
+  }
+  .quick kbd {
+    display: none;
+  }
+  .quick input {
+    padding-right: 10px;
+  }
+}
+.migrate {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.migrate > p {
+  flex-basis: 100%;
+}

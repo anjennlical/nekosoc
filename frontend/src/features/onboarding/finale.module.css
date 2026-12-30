@@ -1,0 +1,117 @@
+.finale {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 12px 22px 48px;
+  text-align: center;
+}
+.scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 400px);
+  height: 320px;
+}
+.halo {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 48% 52% 54% 46% / 52% 47% 53% 48%;
+  background: var(--surface-3);
+}
+.rays {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  fill: none;
+  stroke: var(--spark);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.neko {
+  position: relative;
+  width: 256px;
+}
+.hearts {
+  position: absolute;
+  top: 0;
+  right: 26px;
+}
+.star {
+  position: absolute;
+}
+.star svg {
+  display: block;
+  fill: var(--spark);
+}
+.star[data-star='0'] {
+  top: 12px;
+  left: 30px;
+  width: 32px;
+}
+.star[data-star='1'] {
+  top: 96px;
+  left: 0;
+  width: 18px;
+}
+.star[data-star='1'] svg {
+  fill: var(--neko-violet);
+}
+.star[data-star='2'] {
+  top: 112px;
+  right: 4px;
+  width: 24px;
+}
+.mug,
+.pile {
+  position: absolute;
+  bottom: 20px;
+}
+.mug {
+  right: 14px;
+  width: 58px;
+}
+.pile {
+  left: 0;
+  width: 92px;
+}
+.finale h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  outline: none;
+  text-wrap: balance;
+}
+.text {
+  max-width: 34em;
+  color: var(--text-2);
+  font-size: 1.125rem;
+  text-wrap: balance;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.actions button {
+  min-height: 46px;
+  border-radius: var(--radius-full);
+}
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  min-height: 34px;
+  margin-top: 10px;
+  color: var(--text-2);
+}
+.copy p svg {
+  width: 17px;
+  height: 17px;
+  color: var(--success-text);
+  vertical-align: -3px;
+}

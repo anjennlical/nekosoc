@@ -1,0 +1,191 @@
+.notebook {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 26px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 28px 40px 24px;
+}
+.index {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.index > label {
+  flex: none;
+  max-width: none;
+}
+.index header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.index li a {
+  position: relative;
+  display: block;
+  padding: 9px 34px 9px 12px;
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition: background var(--fast);
+}
+.index li a:hover {
+  background: var(--surface-2);
+}
+.index li a[data-active='true'] {
+  background: var(--selected);
+}
+.index li span {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--text-xs);
+}
+.index li a[data-active='true'] span {
+  color: var(--text);
+}
+.index li svg {
+  position: absolute;
+  right: 12px;
+  top: 13px;
+  width: 14px;
+  color: var(--primary);
+}
+
+/* Folha de caderno com espiral na lateral. */
+.sheet {
+  position: relative;
+  padding: 20px 26px 26px 58px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.rings {
+  position: absolute;
+  left: -10px;
+  top: 24px;
+  bottom: 24px;
+  width: 40px;
+  background:
+    linear-gradient(transparent 8px, var(--control) 8px 11px, transparent 11px) 3px 0,
+    linear-gradient(transparent 15px, var(--control) 15px 18px, transparent 18px) 3px 0,
+    radial-gradient(circle at 31px 13px, var(--surface-3) 7px, transparent 7.6px);
+  background-repeat: repeat-y;
+  background-size:
+    28px 36px,
+    28px 36px,
+    40px 36px;
+}
+.sheet header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.back {
+  display: none;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  margin-left: -8px;
+  padding: 3px 8px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+.title:hover {
+  border-color: var(--border);
+}
+.title::placeholder {
+  color: var(--text-2);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 22px;
+  margin: 6px 0 8px;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+.meta select {
+  max-width: 230px;
+  min-height: 30px;
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+.meta select:hover {
+  border-color: var(--control);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.tags button {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-right: -5px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+}
+.tags button:hover {
+  background: rgb(120 80 200 / 0.2);
+}
+.tags input {
+  width: 124px;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 1.5px dashed var(--control);
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: var(--text-xs);
+}
+.tags input::placeholder {
+  color: var(--text-2);
+}
+
+@media (max-width: 960px) {
+  .notebook {
+    display: block;
+    padding: 8px 16px 32px;
+  }
+  .notebook[data-open='true'] .index,
+  .notebook[data-open='false'] .sheetWrap {
+    display: none;
+  }
+  .sheet {
+    padding: 16px;
+  }
+  .rings {
+    display: none;
+  }
+  .sheet header {
+    flex-wrap: wrap;
+  }
+  .back {
+    display: inline-flex;
+    flex-basis: 100%;
+    margin-left: -10px;
+  }
+}

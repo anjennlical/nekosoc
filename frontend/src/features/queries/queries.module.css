@@ -1,0 +1,115 @@
+.tab {
+  display: grid;
+  gap: 32px;
+}
+.tab > * {
+  min-width: 0;
+}
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+  margin-top: 14px;
+}
+.wide,
+.check,
+.formActions {
+  grid-column: 1 / -1;
+}
+.objective {
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+.spl {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.editor {
+  background: var(--code-bg);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 12px;
+}
+.explain {
+  display: grid;
+  gap: 18px;
+  padding-top: 16px;
+}
+.parts,
+.guide {
+  display: grid;
+  margin: 0;
+}
+.parts {
+  gap: 8px;
+}
+.parts dt {
+  color: var(--link);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.parts dd,
+.guide dd {
+  margin: 0;
+  max-width: 68ch;
+}
+.guide {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+}
+.guide dt {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+.records > li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.records header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+.records header > :global(.muted) {
+  font-size: var(--text-sm);
+}
+.recordTools {
+  display: flex;
+  margin-left: auto;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.check input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .form,
+  .guide {
+    grid-template-columns: 1fr;
+  }
+}

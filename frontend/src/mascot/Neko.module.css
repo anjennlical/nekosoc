@@ -1,0 +1,233 @@
+.neko {
+  display: block;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.neko path,
+.neko ellipse,
+.neko circle,
+.neko rect {
+  vector-effect: none;
+}
+.fur {
+  fill: var(--neko-fur);
+  stroke: var(--neko-line);
+  stroke-width: 5;
+}
+.belly {
+  fill: var(--neko-belly);
+}
+.patch,
+.inner {
+  fill: var(--neko-patch);
+}
+.line,
+.whiskers,
+.brow {
+  fill: none;
+  stroke: var(--neko-line);
+  stroke-width: 4.5;
+}
+.whiskers,
+.brow {
+  stroke-width: 3.5;
+}
+.eye {
+  fill: var(--neko-line);
+}
+.glint {
+  fill: #fff;
+}
+.nose {
+  fill: var(--neko-accent);
+  stroke: var(--neko-accent);
+  stroke-width: 2.5;
+}
+.mouth {
+  fill: var(--neko-line);
+  stroke: var(--neko-line);
+  stroke-width: 3;
+}
+.tongue {
+  fill: var(--neko-tongue);
+}
+.blush {
+  fill: var(--neko-blush);
+}
+.band {
+  fill: none;
+  stroke: var(--neko-line);
+  stroke-width: 11;
+}
+.bandShine {
+  fill: none;
+  stroke: var(--neko-headset);
+  stroke-width: 3.5;
+}
+.cup {
+  fill: var(--neko-headset);
+  stroke: var(--neko-line);
+  stroke-width: 5;
+}
+.cupInner {
+  fill: var(--neko-line);
+}
+.heart {
+  fill: var(--neko-headset);
+}
+.mic {
+  fill: none;
+  stroke: var(--neko-line);
+  stroke-width: 4.5;
+}
+.micTip {
+  fill: var(--neko-accent);
+  stroke: var(--neko-line);
+  stroke-width: 3.5;
+}
+.shieldRim {
+  fill: var(--neko-belly);
+  stroke: var(--neko-line);
+  stroke-width: 5;
+}
+.shield {
+  fill: var(--neko-accent);
+}
+.paw {
+  fill: var(--neko-belly);
+}
+.bubble {
+  fill: var(--neko-belly);
+  stroke: var(--neko-line);
+  stroke-width: 3;
+}
+.dots {
+  stroke-width: 4;
+}
+.lens {
+  fill: rgb(255 255 255 / 0.12);
+  stroke: var(--neko-violet);
+  stroke-width: 6;
+}
+.lensShine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.5;
+  opacity: 0.9;
+}
+.handle {
+  fill: none;
+  stroke: var(--neko-line);
+  stroke-width: 9;
+}
+.alarm {
+  fill: none;
+  stroke: var(--neko-accent);
+  stroke-width: 5;
+}
+.badge {
+  fill: var(--success);
+}
+.check {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+}
+.spark {
+  fill: var(--spark);
+}
+.zzz {
+  fill: none;
+  stroke: var(--neko-violet);
+  stroke-width: 4;
+}
+.blink {
+  transform-origin: 120px 98px;
+  animation: blink 6s infinite;
+}
+@keyframes blink {
+  0%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  98% {
+    transform: scaleY(0.08);
+  }
+}
+
+/* Objetos das cenas */
+.pads {
+  fill: var(--neko-patch);
+}
+.device {
+  fill: var(--neko-violet);
+  stroke: var(--neko-line);
+  stroke-width: 5;
+}
+.deviceBase {
+  fill: var(--neko-belly);
+  stroke: var(--neko-line);
+  stroke-width: 5;
+}
+.badgeHeart {
+  fill: var(--neko-belly);
+}
+.cover,
+.fin {
+  fill: var(--neko-accent);
+  stroke: var(--neko-line);
+  stroke-width: 5;
+}
+.page {
+  fill: var(--neko-belly);
+  stroke: var(--neko-line);
+  stroke-width: 4;
+}
+.thin {
+  fill: none;
+  stroke: var(--neko-patch);
+  stroke-width: 4;
+}
+.window {
+  fill: var(--neko-violet);
+  stroke: var(--neko-line);
+  stroke-width: 4;
+}
+.flame {
+  fill: var(--spark);
+  stroke: var(--neko-line);
+  stroke-width: 4;
+}
+.flameIn {
+  fill: var(--neko-belly);
+}
+.wave {
+  transform-origin: 160px 168px;
+  animation: wave 2.8s 0.5s infinite;
+}
+.sway {
+  transform-origin: 200px 190px;
+  animation: sway 4s ease-in-out infinite;
+}
+@keyframes wave {
+  0%,
+  46%,
+  100% {
+    transform: rotate(0);
+  }
+  9%,
+  27% {
+    transform: rotate(9deg);
+  }
+  18%,
+  36% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes sway {
+  50% {
+    transform: rotate(-5deg);
+  }
+}

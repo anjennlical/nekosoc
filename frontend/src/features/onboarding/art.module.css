@@ -1,0 +1,110 @@
+.art {
+  display: block;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.violet,
+.accent,
+.pink,
+.paper,
+.leaf {
+  stroke: var(--neko-line);
+  stroke-width: 4;
+}
+.violet {
+  fill: var(--neko-violet);
+}
+.accent {
+  fill: var(--neko-accent);
+}
+.pink {
+  fill: var(--neko-patch);
+}
+.paper {
+  fill: var(--neko-belly);
+  stroke-width: 3.5;
+}
+.leaf {
+  fill: var(--success);
+  stroke-width: 3.5;
+}
+.light {
+  fill: var(--neko-belly);
+}
+.stem,
+.pinkLine,
+.handle,
+.check,
+.seeds,
+.steam {
+  fill: none;
+  stroke: var(--neko-line);
+  stroke-width: 4;
+}
+.handle {
+  stroke-width: 6;
+}
+.pinkLine {
+  stroke-width: 3.5;
+}
+.liquid,
+.bubbles {
+  fill: var(--neko-accent);
+}
+.check {
+  stroke: var(--neko-accent);
+  stroke-width: 6;
+}
+.seeds {
+  stroke: var(--neko-belly);
+  stroke-width: 3.5;
+}
+.spark {
+  fill: var(--spark);
+}
+.steam {
+  stroke: var(--neko-patch);
+}
+.steam path {
+  animation: steam 3.4s ease-in-out infinite;
+}
+.steam path + path {
+  animation-delay: -1.6s;
+}
+@keyframes steam {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(4px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* Cada ilustração responde ao foco e à escolha, com um gesto só. */
+.sprout {
+  transform-origin: 66px 40px;
+}
+.shieldPop {
+  transform-origin: 60px 60px;
+}
+.sprout,
+.shieldPop,
+.bubbles {
+  transition: transform 320ms var(--ease);
+}
+:is(label, button):hover .sprout,
+[data-checked='true'] .sprout {
+  transform: scale(1.22) rotate(-4deg);
+}
+:is(label, button):hover .shieldPop,
+[data-checked='true'] .shieldPop {
+  transform: scale(1.12) translateY(-3px);
+}
+:is(label, button):hover .bubbles,
+[data-checked='true'] .bubbles {
+  transform: translateY(-6px);
+}

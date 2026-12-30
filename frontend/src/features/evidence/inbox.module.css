@@ -1,0 +1,174 @@
+.inbox {
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+  margin: 12px 0 18px;
+  padding: 18px;
+  border: 1.5px solid var(--secondary);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.inbox > header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.inbox > header > svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--link);
+}
+.inbox > header > div {
+  flex: 1;
+}
+.raw {
+  /* Uma linha longa rola dentro do campo, sem alargar a tela. */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  contain: inline-size;
+  max-height: 420px;
+  background: var(--code-bg);
+  font-size: var(--text-xs);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+.entities .actions {
+  justify-content: flex-start;
+  margin: 4px 0 4px -10px;
+}
+.review {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.review > * {
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+/* Preenchido pelo app: fundo e legenda dizem isso, não só a cor. */
+.grid select[data-auto='true'] {
+  background: var(--lavender-bg);
+}
+.warnings {
+  display: grid;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+.warnings li {
+  display: flex;
+  gap: 9px;
+}
+.warnings svg {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  flex: none;
+}
+.mapping {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px 18px;
+  padding-top: 8px;
+}
+.mapping label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+}
+.mapping label > span {
+  overflow-wrap: anywhere;
+}
+.note {
+  display: flex;
+  gap: 6px;
+  min-width: 240px;
+  padding: 0 10px 8px;
+  color: var(--warning-text);
+  font-size: var(--text-xs);
+}
+.note svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  flex: none;
+}
+.count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.nothing {
+  padding: 14px;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-2);
+}
+.entities legend {
+  padding: 0;
+  font-weight: 700;
+}
+.entities ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0 20px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.entities label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.entities label:hover {
+  background: var(--surface-2);
+}
+.entities input {
+  position: relative;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--primary);
+}
+.entities label > :global(.mono) {
+  flex: 1;
+  min-width: 0;
+}
+.entities label > :global(.muted) {
+  font-size: var(--text-xs);
+}
+@media (max-width: 640px) {
+  .inbox {
+    padding: 14px;
+  }
+  .grid,
+  .entities ul,
+  .mapping {
+    grid-template-columns: 1fr;
+  }
+}

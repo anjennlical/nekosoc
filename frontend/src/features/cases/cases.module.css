@@ -1,0 +1,72 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.filters select {
+  width: auto;
+}
+.newCase {
+  max-width: 760px;
+}
+.newCase > a {
+  margin-left: -10px;
+}
+.newCase form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+.wide,
+.modes,
+.actions {
+  grid-column: 1 / -1;
+}
+.modes legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.modes label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 16px;
+  border: 1.5px solid var(--control);
+  background: var(--surface);
+  cursor: pointer;
+  transition: background var(--fast);
+}
+.modes label:first-of-type {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.modes label:last-of-type {
+  margin-top: -1.5px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.modes label:hover {
+  background: var(--surface-2);
+}
+.modes label[data-checked='true'] {
+  background: var(--selected);
+}
+.modes input {
+  width: 17px;
+  height: 17px;
+  margin: 3px 0 0;
+  accent-color: var(--primary);
+}
+.modes strong {
+  display: block;
+}
+.modes p {
+  margin-top: 6px;
+}
+@media (max-width: 640px) {
+  .newCase form {
+    grid-template-columns: 1fr;
+  }
+}
